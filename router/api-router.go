@@ -395,6 +395,16 @@ func SetApiRouter(router *gin.Engine) {
 			taskRoute.GET("/:task_id/artifacts", middleware.UserAuth(), controller.GetDashboardTaskArtifacts)
 		}
 
+		imageStudioRoute := apiRouter.Group("/studio")
+		imageStudioRoute.Use(middleware.UserAuth())
+		{
+			imageStudioRoute.GET("/models", controller.GetImageStudioModels)
+			imageStudioRoute.GET("/image-tasks", controller.ListImageStudioTasks)
+			imageStudioRoute.POST("/image-tasks/generations", controller.CreateImageStudioGenerationTask)
+			imageStudioRoute.POST("/image-tasks/edits", controller.CreateImageStudioEditTask)
+			imageStudioRoute.POST("/image-tasks/:task_id/resume-poll", controller.ResumeImageStudioTaskPoll)
+		}
+
 		vendorRoute := apiRouter.Group("/vendors")
 		vendorRoute.Use(middleware.AdminAuth())
 		{
